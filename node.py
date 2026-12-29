@@ -235,6 +235,8 @@ def handle_transfer(to: str, amount: int) -> dict:
         return {"ok": True}
     if to not in chan_queues:
         return {"error": f"unknown peer {to}"}
+    if amount <= 0:
+        return {"error": "amount must be positive"}
     with bank_lock:
         global balance
         balance -= amount
